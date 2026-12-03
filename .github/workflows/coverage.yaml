@@ -4,7 +4,11 @@ on:
   push:
     paths-ignore:
       - README.md
-  pull_request: {}
+      - 'doc/**'
+  pull_request:
+    paths-ignore:
+      - README.md
+      - 'doc/**'
 
 permissions:
   contents: read
@@ -12,7 +16,7 @@ permissions:
 
 jobs:
   test:
-    name: "Ruby 3.4: test and coverage measurement"
+    name: "Ruby 4.0: test and coverage measurement"
     strategy:
       fail-fast: false
     runs-on: ubuntu-latest
@@ -22,13 +26,13 @@ jobs:
         run: |
           sudo apt update -qy
           sudo apt install libgdbm6 libgdbm-dev
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
+          persist-credentials: false
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.4'
-
+          ruby-version: '4.0'
           # runs 'bundle install' and caches installed gems automatically
           bundler-cache: true
       - uses: qltysh/qlty-action/coverage@v2

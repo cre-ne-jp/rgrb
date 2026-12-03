@@ -280,7 +280,7 @@ describe RGRB::Plugin::ServerConnectionReport::MailGenerator do
 
       it 'body を正しく設定する' do
         expect(mail_data_joined.body.raw_source).to eq(
-          %Q("irc.kazagakure.net" がネットワークに参加しました。\r\n)
+          %Q("irc.kazagakure.net" がネットワークに参加しました。\n)
         )
       end
     end
@@ -294,7 +294,7 @@ describe RGRB::Plugin::ServerConnectionReport::MailGenerator do
 
       it 'body を正しく設定する' do
         expect(mail_data_disconnected.body.raw_source).to eq(
-          %Q("irc.kazagakure.net" がネットワークから切断されました。\r\n)
+          %Q("irc.kazagakure.net" がネットワークから切断されました。\n)
         )
       end
     end
